@@ -1,0 +1,155 @@
+<div class="flex flex-col flex-auto items-center min-w-0 md:p-8 justify-center bg-accent">
+    <div
+        class="flex md:w-full md:max-w-6xl sm:rounded-2xl sm:shadow overflow-hidden sm:bg-card  border-4 border-accent-500">
+        <div class="w-full sm:w-auto py-8 px-4 sm:p-12 md:p-16 rounded-2xl">
+            <div class="w-full max-w-80 sm:w-80 mx-auto sm:mx-0">
+                <!-- Title -->
+                <div class="mt-8 text-4xl font-extrabold tracking-tight leading-tight">Entrar</div>
+                <div class="flex items-baseline mt-0.5 font-medium">
+                    <div>Não tem uma conta?</div>
+                    <a class="ml-1 text-secondary-500 font-bold hover:underline" [routerLink]="['/sign-up']">Inscrever-se
+                    </a>
+                </div>
+
+                <!-- Alert -->
+                <fuse-alert class="mt-8 -mb-4" *ngIf="showAlert" [appearance]="'outline'" [showIcon]="false"
+                    [type]="alert.type" [@shake]="alert.type === 'error'">
+                    {{alert.message}}
+                </fuse-alert>
+
+                <!-- Sign in form -->
+                <form class="mt-8" [formGroup]="signInForm" #signInNgForm="ngForm">
+
+                    <!-- Email field -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Email</mat-label>
+                        <input id="email" matInput [formControlName]="'email'">
+                        <mat-error *ngIf="signInForm.get('email').hasError('required')">
+                            É necessário um endereço de e-mail
+                        </mat-error>
+                        <mat-error *ngIf="signInForm.get('email').hasError('email')">
+                            Por favor insira um endereço de e-mail válido
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Password field -->
+                    <mat-form-field class="w-full">
+                        <mat-label>Senha</mat-label>
+                        <input id="password" matInput type="password" [formControlName]="'password'" #passwordField>
+                        <button mat-icon-button type="button"
+                            (click)="passwordField.type === 'password' ? passwordField.type = 'text' : passwordField.type = 'password'"
+                            matSuffix>
+                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'password'"
+                                [svgIcon]="'heroicons_solid:eye'"></mat-icon>
+                            <mat-icon class="icon-size-5" *ngIf="passwordField.type === 'text'"
+                                [svgIcon]="'heroicons_solid:eye-slash'"></mat-icon>
+                        </button>
+                        <mat-error>
+                            A senha é obrigatória
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Actions -->
+                    <div class="inline-flex items-center justify-end w-full mt-1.5">
+                        <!-- <mat-checkbox
+                            class="-ml-2"
+                            [color]="'secondary'"
+                            [formControlName]="'rememberMe'">
+                            Remember me
+                        </mat-checkbox> -->
+                        <a class="text-md text-secondary-500 font-bold hover:underline"
+                            [routerLink]="['/forgot-password']">Esqueceu sua senha?
+                        </a>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button class="fuse-mat-button-large w-full mt-6" mat-flat-button [color]="'accent'"
+                        [disabled]="signInForm.disabled" (click)="signIn()">
+                        <span *ngIf="!signInForm.disabled">
+                            Entrar
+                        </span>
+                        <mat-progress-spinner *ngIf="signInForm.disabled" [diameter]="24"
+                            [mode]="'indeterminate'"></mat-progress-spinner>
+                    </button>
+
+                    <!-- Separator -->
+                    <!-- <div class="flex items-center mt-8">
+                        <div class="flex-auto mt-px border-t"></div>
+                        <div class="mx-2 text-secondary">Or continue with</div>
+                        <div class="flex-auto mt-px border-t"></div>
+                    </div>
+                    <div class="flex items-center mt-8 space-x-4">
+                        <button
+                            class="flex-auto"
+                            type="button"
+                            mat-stroked-button>
+                            <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="'feather:facebook'"></mat-icon>
+                        </button>
+                        <button
+                            class="flex-auto"
+                            type="button"
+                            mat-stroked-button>
+                            <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="'feather:twitter'"></mat-icon>
+                        </button>
+                        <button
+                            class="flex-auto"
+                            type="button"
+                            mat-stroked-button>
+                            <mat-icon
+                                class="icon-size-5"
+                                [svgIcon]="'feather:github'"></mat-icon>
+                        </button>
+                    </div> -->
+                </form>
+            </div>
+        </div>
+        <div
+            class="relative hidden md:flex flex-auto items-center justify-center h-full p-16 lg:px-28 overflow-hidden ">
+            <!-- Background - @formatter:off -->
+            <!-- Rings -->
+
+            <!-- @formatter:on -->
+            <!-- Content -->
+            <div class="z-10 relative w-full max-w-2xl">
+                <div class="text-7xl font-bold leading-none text-accent-500">
+                    <div>Bem vindo ao</div>
+                    <div>ControlePessoas</div>
+                </div>
+                <!-- <div class="mt-6 text-lg tracking-tight leading-6 text-accent-600">
+                    E-maquinas simplifica a locação e manutenção de maquinários pesados. Com nossa plataforma, você
+                    gerencia operações, reduz custos e aumenta a produtividade. Comece hoje e transforme a gestão de
+                    seus equipamentos."
+                </div> -->
+
+
+
+            </div>
+<!--
+            <svg width="300" class="absolute -bottom-0 rigth-0" viewBox="0 0 1886 1316" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M1806.91 492.59V597.618H955.767L1106.14 197.376C1147.48 163.349 1173.91 149.258 1228.13 134.927H1625.33C1659.38 146.282 1659.38 214.408 1602.63 225.762H1497.66L1494.82 492.59H1806.91ZM1222.46 225.762H1404.04V512.46L1077.76 509.622C1095.39 463.331 1108.64 424.077 1119.89 390.778C1152.08 295.435 1167.79 248.904 1222.46 225.762Z"
+                    stroke="#013533" stroke-width="22" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M1693.42 935.411C1793.71 935.411 1875 1016.75 1875 1117.08V1122.76C1875 1223.09 1793.71 1304.43 1693.42 1304.43H638.008C537.726 1304.43 456.431 1223.09 456.431 1122.76V1117.08C456.431 1016.75 537.726 935.411 638.008 935.411H1693.42ZM811.073 1048.95H1537.38C1557.75 1048.95 1574.26 1065.48 1574.26 1085.86C1574.26 1106.24 1557.75 1122.76 1537.38 1122.76H811.073C790.703 1122.76 774.19 1106.24 774.19 1085.86C774.19 1065.48 790.703 1048.95 811.073 1048.95ZM581.265 1117.08C581.265 1148.44 606.669 1173.85 638.008 1173.85C669.346 1173.85 694.75 1148.44 694.75 1117.08C694.75 1085.73 669.346 1060.31 638.008 1060.31C606.669 1060.31 581.265 1085.73 581.265 1117.08ZM1693.42 1179.53C1662.08 1179.53 1636.68 1154.11 1636.68 1122.76C1636.68 1091.4 1662.08 1065.99 1693.42 1065.99C1724.76 1065.99 1750.17 1091.4 1750.17 1122.76C1750.17 1154.11 1724.76 1179.53 1693.42 1179.53Z"
+                    stroke="#013533" stroke-width="22" />
+                <path
+                    d="M286.202 1304.43C207.433 1123.14 257.263 1047.12 371.317 918.38C252.157 921.218 93.2771 963.797 50.72 1131.27C33.6972 1224.95 141.508 1312.94 286.202 1304.43Z"
+                    stroke="#013533" stroke-width="22" />
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M1804.07 668.582V864.445H808.236L635.171 398.915L558.568 376.206L717.448 841.736C717.448 878.638 655.03 872.961 649.356 841.736L476.291 350.659L189.74 248.469L270.434 650.849C314.113 664.631 345.782 705.485 345.782 753.74C345.782 813.313 297.514 861.607 237.971 861.607C178.429 861.607 130.16 813.313 130.16 753.74C130.16 721.339 144.438 692.275 167.043 672.502L26.6175 197.375C16.832 184.852 11.0001 169.086 11.0001 151.958C11.0001 111.197 44.026 78.1541 84.7657 78.1541C117.514 78.1541 145.278 99.5049 154.91 129.052L155.694 129.248L782.649 346.725L896.187 668.582H1804.07ZM84.7657 180.345C69.0966 180.345 56.3943 167.636 56.3943 151.959C56.3943 136.282 69.0966 123.573 84.7657 123.573C100.435 123.573 113.137 136.282 113.137 151.959C113.137 167.636 100.435 180.345 84.7657 180.345ZM237.971 804.836C211.334 804.836 189.74 783.231 189.74 756.58C189.74 729.928 211.334 708.323 237.971 708.323C264.609 708.323 286.202 729.928 286.202 756.58C286.202 783.231 264.609 804.836 237.971 804.836Z"
+                    stroke="#013533" stroke-width="22" />
+                <path
+                    d="M765.608 300.537L104.626 63.9621C76.2542 44.0922 104.626 -4.16466 147.183 15.7047L742.982 234.276L765.608 300.537Z"
+                    stroke="#013533" stroke-width="22" />
+            </svg> -->
+
+
+        </div>
+
+    </div>
+</div>

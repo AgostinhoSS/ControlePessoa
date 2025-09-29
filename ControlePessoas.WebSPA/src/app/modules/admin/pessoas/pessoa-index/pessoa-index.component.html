@@ -1,0 +1,91 @@
+<div class="absolute inset-0 flex flex-col min-w-0 overflow-hidden">
+    <mat-drawer-container class="flex-auto h-full bg-card dark:bg-transparent" (backdropClick)="onBackdropClicked()">
+      <mat-drawer class="w-full" mode="over" [position]="'end'" #matDrawer
+        (closedStart)="atualizarLista()">
+        <router-outlet></router-outlet>
+      </mat-drawer>
+      <mat-drawer-content class="flex flex-col">
+        <div
+          class="sm:absolute sm:inset-0 flex flex-col flex-auto min-w-0 sm:overflow-hidden bg-card dark:bg-transparent">
+  
+          <div
+            class="relative flex flex-col flex-nowrap sm:flex-row flex-0 sm:items-center sm:justify-between py-6 px-6 md:px-8 border-b w-full">
+            <!-- Title -->
+            <div class="text-4xl font-extrabold tracking-tight w-full">Pessoas</div>
+            <!-- Actions -->
+            <div class="flex shrink-0 items-center mt-6 sm:mt-0 sm:ml-4 gap-x-2">
+              <mat-form-field class="fuse-mat-dense fuse-mat-rounded sm:min-w-80 w-full" [subscriptSizing]="'dynamic'">
+                <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:magnifying-glass'" matPrefix></mat-icon>
+                <input matInput [formControl]="searchInput" [autocomplete]="'off'" [placeholder]="'Pesquisar...'">
+              </mat-form-field>
+              <button class="text-white" mat-flat-button [color]="'primary'" [routerLink]="['new-item']">
+                <mat-icon class="ml-1" [svgIcon]="'heroicons_outline:plus'"></mat-icon>
+                <span class="mx-1">Adicionar</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col overflow-hidden py-1 px-6 md:px-8 flex-auto">
+            <div class="flex flex-col flex-auto overflow-hidden sm:overflow-y-auto content">
+              <mat-table #table [dataSource]="dataSource" matSort>
+                <!-- PES_NOME -->
+                <ng-container matColumnDef="PES_NOME">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header fxFlex>Nome</mat-header-cell>
+                  <mat-cell *matCellDef="let row" fxFlex>{{ row.PES_NOME }}</mat-cell>
+                </ng-container>
+        
+                <!-- PES_CPF -->
+                <ng-container matColumnDef="PES_CPF">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header fxFlex>CPF</mat-header-cell>
+                  <mat-cell *matCellDef="let row" fxFlex>{{ row.PES_CPF}}</mat-cell>
+                </ng-container>
+                
+                <!-- PES_NASCIMENTO -->
+                <ng-container matColumnDef="PES_NASCIMENTO">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header fxFlex>Nascimento</mat-header-cell>
+                  <mat-cell *matCellDef="let row" fxFlex>{{ row.PES_NASCIMENTO | date:"dd/MM/yyyy"}}</mat-cell>
+                </ng-container>
+        
+                <!-- PES_EMAIL -->
+                <ng-container matColumnDef="PES_EMAIL">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header fxFlex>Email</mat-header-cell>
+                  <mat-cell *matCellDef="let row" fxFlex>{{ row.PES_EMAIL }}</mat-cell>
+                </ng-container>
+        
+                <!-- PES_CEP -->
+                <ng-container matColumnDef="PES_CEP">
+                  <mat-header-cell *matHeaderCellDef mat-sort-header fxFlex>CEP</mat-header-cell>
+                  <mat-cell *matCellDef="let row" fxFlex>{{ row.PES_CEP }}</mat-cell>
+                </ng-container>
+        
+                <ng-container matColumnDef="Actions" stickyEnd>
+                  <mat-header-cell *matHeaderCellDef>Ações</mat-header-cell>
+                  <mat-cell *matCellDef="let item" class="text-center" (click)="$event.stopPropagation();">
+                    <button (click)="delete(item)" matTooltip="Apagar">
+                      <mat-icon class="text-warn" svgIcon="heroicons_outline:trash"></mat-icon>
+                    </button>
+                  </mat-cell>
+                </ng-container>
+        
+                <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></mat-header-row>
+                <mat-row *matRowDef="let item; columns: displayedColumns;" class="cursor-pointer"
+                  (click)="abrir(item)"></mat-row>
+              </mat-table>
+              <div class="text-center mt-4" *ngIf="totalCount === 0">
+                <p *ngIf="totalCount === 0 && !nenhumDadoEncontrado" class="text-accent font-medium">Nenhum dado
+                  cadastrado ainda.</p>
+                <p *ngIf="totalCount === 0 && nenhumDadoEncontrado" class="text-warn font-medium">Nenhuma informação
+                  encontrada com os filtros fornecidos</p>
+              </div>
+            </div>
+            <div class="w-full flex justify-end mt-auto">
+              <mat-paginator [showFirstLastButtons]="true" [length]="totalCount" [pageIndex]="page - 1"
+                [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]" (page)="onPageChange($event)">
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </mat-drawer-content>
+    </mat-drawer-container>
+  </div>
+  
+  

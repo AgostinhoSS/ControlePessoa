@@ -1,0 +1,41 @@
+/* ----------------------------------------------------------------------------------------------------- */
+/*  @ Import/write your custom styles here.
+/*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
+/* ----------------------------------------------------------------------------------------------------- */
+.mat-snackbar-primary {
+    background-color: #2196f3; /* Cor primária */
+    color: white;
+  }
+
+  .mat-snackbar-accent {
+    background-color: #ff4081; /* Cor de destaque/acento */
+    color: white;
+  }
+
+  .mat-snackbar-warn {
+    background-color: #ff9800; /* Cor de aviso */
+    color: white;
+  }
+  .mat-snackbar-danger {
+    background-color: #ff9800; /* Cor de aviso */
+    color: white;
+  }
+
+  .mat-snackbar-success {
+    color: white !important;
+    background-color: #28a745 !important;
+  }
+  .mat-success[disabled] {
+    background-color: rgba(0, 0, 0, 0.12) !important;
+    color: white !important;
+  }
+
+  .mat-warn {
+    color: #000000 !important;
+    background-color: #FF5C5C !important;
+  }
+
+  .mat-yellow {
+    color: #000000 !important;
+    background-color: #FFEA00 !important;
+  }

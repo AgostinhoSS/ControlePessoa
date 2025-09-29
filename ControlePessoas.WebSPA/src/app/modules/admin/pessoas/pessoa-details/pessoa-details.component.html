@@ -1,0 +1,78 @@
+<div class="flex-auto w-full h-full px-6 pt-8 pb-12 md:p-8 lg:p-12">
+    <!-- Header do conteúdo -->
+    <div class="flex items-center justify-between w-full mb-6">
+        <div class="flex items-center">
+            <button (click)="close()" class="lg:hidden -ml-2 mr-2" mat-icon-button>
+                <mat-icon>arrow_back_ios</mat-icon>
+            </button>
+            <div class="text-3xl font-bold">
+                Pessoa
+            </div>
+        </div>
+
+        <button (click)="addOrUpdate()" mat-raised-button color="primary" class="px-8 py-3 text-lg font-bold">
+            <mat-icon>save</mat-icon>
+            <span class="ml-2">Salvar</span>
+        </button>
+    </div>
+
+    <!-- Conteúdo dinâmico -->
+    <div class="mt-6">
+        <mat-card class="shadow-md rounded-2xl p-6">
+            <div class="relative flex flex-col w-full h-full md:px-6 sm:px-12">
+
+                <form class="w-full grid grid-cols-12 gap-3" [formGroup]="PessoaForm">
+
+                    <mat-form-field class="lg:col-span-9 col-span-9" appearance="outline">
+                        <mat-label>Nome</mat-label>
+                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:identification'"
+                            matPrefix></mat-icon>
+                        <input [formControlName]="'PES_NOME'" matInput>
+                        <mat-error *ngIf="PessoaForm.get('PES_NOME').hasError('required')">
+                            Campo <strong>Obrigatório</strong>
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field class="lg:col-span-3 col-span-3" appearance="outline">
+                        <mat-label>Nascimento</mat-label>
+                        <input matInput #inputDtNasc [matDatepicker]="dtNascPicker" formControlName="PES_NASCIMENTO">
+                        <mat-datepicker-toggle matSuffix [for]="dtNascPicker"></mat-datepicker-toggle>
+                        <mat-datepicker #dtNascPicker></mat-datepicker>
+                        <mat-error *ngIf="PessoaForm.get('PES_NASCIMENTO').hasError('required')">Data de
+                            Nascimento é
+                            obrigatória</mat-error>
+                        <mat-icon class="icon-size-5" matPrefix [svgIcon]="'heroicons_outline:calendar'"></mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field class="lg:col-span-3 col-span-3" appearance="outline">
+                        <mat-label>CPF</mat-label>
+                        <mat-icon class="icon-size-5" [svgIcon]="'heroicons_outline:identification'"
+                            matPrefix></mat-icon>
+                        <input [formControlName]="'PES_CPF'" [placeholder]="'000.000.000-00'" mask="000.000.000-00"
+                            matInput>
+                        <mat-error *ngIf="PessoaForm.get('PES_CPF').hasError('required')">
+                            Campo <strong>Obrigatório</strong>
+                        </mat-error>
+                    </mat-form-field>
+
+                    <mat-form-field class="lg:col-span-3 col-span-3" appearance="outline">
+                        <mat-label>CEP</mat-label>
+                        <input matInput formControlName="PES_CEP" mask="00000-000">
+                        <mat-error *ngIf="PessoaForm.get('PES_CEP').hasError('required')">O campo é
+                            obrigatório.</mat-error>
+                        <mat-icon class="icon-size-5" matPrefix [svgIcon]="'mat_outline:text_snippet'"></mat-icon>
+                    </mat-form-field>
+
+                    <mat-form-field class="lg:col-span-6 col-span-6" appearance="outline">
+                        <mat-label>Email</mat-label>
+                        <input matInput formControlName="PES_EMAIL">
+                        <mat-error *ngIf="PessoaForm.get('PES_EMAIL').hasError('required')">O campo é
+                            obrigatório.</mat-error>
+                        <mat-icon class="icon-size-5" matPrefix [svgIcon]="'mat_outline:text_snippet'"></mat-icon>
+                    </mat-form-field>
+
+                </form>
+            </div>
+        </mat-card>
+    </div>
+</div>

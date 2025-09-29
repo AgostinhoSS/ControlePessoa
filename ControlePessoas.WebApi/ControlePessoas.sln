@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlePessoas.WebApi", "ControlePessoas.WebApi.csproj", "{B1815D71-6258-459D-940C-A0C4402B4AC6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1 - Application", "1 - Application", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2 - Domain", "2 - Domain", "{44C1AE71-664E-4CC0-8CE6-EA981FCFD99F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3 - Infra", "3 - Infra", "{1D9B746A-C967-4B3E-BADE-F655973A011D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlePessoas.Domain", "..\ControlePessoas.Domain\ControlePessoas.Domain.csproj", "{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlePessoas.CrossCutting", "..\ControlePessoas.CrossCutting\ControlePessoas.CrossCutting.csproj", "{3E3952AE-01DB-47C5-B24B-E788B958AAD7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ControlePessoas.Infra.Data", "..\ControlePessoas.Infra.Data\ControlePessoas.Infra.Data.csproj", "{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B1815D71-6258-459D-940C-A0C4402B4AC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1815D71-6258-459D-940C-A0C4402B4AC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1815D71-6258-459D-940C-A0C4402B4AC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1815D71-6258-459D-940C-A0C4402B4AC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E3952AE-01DB-47C5-B24B-E788B958AAD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E3952AE-01DB-47C5-B24B-E788B958AAD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E3952AE-01DB-47C5-B24B-E788B958AAD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E3952AE-01DB-47C5-B24B-E788B958AAD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B1815D71-6258-459D-940C-A0C4402B4AC6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{98926A4C-9CDD-4A53-A9F4-FB524AAF9E0F} = {44C1AE71-664E-4CC0-8CE6-EA981FCFD99F}
+		{3E3952AE-01DB-47C5-B24B-E788B958AAD7} = {1D9B746A-C967-4B3E-BADE-F655973A011D}
+		{C42D770E-60CE-4C5F-B8BE-1946ECD6B45C} = {1D9B746A-C967-4B3E-BADE-F655973A011D}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9B2C995C-3684-4A14-89FD-CF1EBA512B82}
+	EndGlobalSection
+EndGlobal

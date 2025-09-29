@@ -1,0 +1,55 @@
+.bg-primary-tess{
+    background-color:#5e17eb ;
+}/* Rectangle 4 */
+.bg-secondary-tess{
+    background-color:#A06730 ;
+    stroke:#A06730 ;
+}/* Rectangle 4 */
+.bg-gray-tess{
+    background-color:#353535 ;
+}/* Rectangle 4 */
+
+
+.bg-gray2-tess{
+    background-color:#515151 ;
+}/* Rectangle 4 */
+
+.background-login{
+    display:table;
+    width:100%;
+    // background-image: linear-gradient( rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5) ), url('../../../../assets/images/wallpaper.png');
+    background-repeat:no-repeat;
+    background-color: #013533;
+    background-position:center center;
+    min-height:100%;
+    -webkit-background-size: cover;
+    -o-background-size: cover;
+    -moz-background-size: cover;
+    background-size: cover;
+}
+
+.mat-button.mat-success,
+.mat-stroked-button.mat-success {
+    color: #155724;
+}
+.mat-button.mat-success:hover,
+.mat-stroked-button.mat-success:hover {
+  background-color: #f0fff3;
+}
+
+.mat-raised-button.mat-success,
+.mat-flat-button.mat-success,
+.mat-fab.mat-success,
+.mat-mini-fab.mat-success {
+  color: #f0fff3;
+  background-color: #155724;
+}
+
+.mat-icon-button.mat-success {
+  color:#155724;
+}
+
+.mat-success {
+    background-color: green;
+    color: #fff;
+}
